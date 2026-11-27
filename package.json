@@ -1,0 +1,23 @@
+{
+  "name": "garden-station",
+  "version": "1.0.0",
+  "private": true,
+  "description": "《花园小站》——Cloudflare 熟人社交种花小游戏",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @garden/web --filter @garden/worker dev",
+    "build": "pnpm --filter @garden/web build",
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @garden/worker db:generate",
+    "db:migrate:local": "pnpm --filter @garden/worker db:migrate:local",
+    "db:migrate:remote": "pnpm --filter @garden/worker db:migrate:remote",
+    "deploy:worker": "pnpm --filter @garden/worker deploy",
+    "deploy:web": "pnpm --filter @garden/web deploy",
+    "gen:assets": "node scripts/gen-placeholders.mjs",
+    "upload:assets": "node scripts/upload-assets.mjs --remote",
+    "seed:admin": "node scripts/seed-admin.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

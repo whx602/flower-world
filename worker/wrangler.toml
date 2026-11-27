@@ -1,0 +1,22 @@
+# 《花园小站》Worker 配置
+# 部署前请按 deploy-guide.md 填写 database_id 与 bucket_name。
+name = "garden-station-worker"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "garden-db"
+database_id = "0fb3b160-a8a5-441e-9d0a-03de9ff8549c"
+
+[[r2_buckets]]
+binding = "ASSETS"
+bucket_name = "garden-assets"
+
+[vars]
+# 允许跨域的前端来源；本地开发用 Vite 默认端口，生产改为 Pages 域名。
+FRONTEND_ORIGIN = "http://localhost:5173"
+
+# 通过 `wrangler secret put JWT_SECRET` 设置（勿硬编码在此）：
+# JWT_SECRET = 一个长随机字符串
